@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      # Locked mode fails if a package version drifts from the committed lock files, and NuGet's
+      # vulnerability audit runs here. Warnings are errors, so a vulnerable package fails the job.
+      - run: dotnet restore --locked-mode
+
+      - run: dotnet format --no-restore --verify-no-changes
+
+      - run: dotnet build --no-restore -c Release
+
+      # The integration tests start PostgreSQL through Testcontainers, which uses the Docker
+      # daemon already present on the GitHub runner.
+      - run: dotnet test --no-build -c Release
