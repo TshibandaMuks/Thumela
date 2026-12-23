@@ -1,0 +1,18 @@
+# The Dockerfile copies the whole repository, so anything not needed to build belongs here.
+# Leaving bin/ and obj/ in would bake host-built artefacts into the image.
+**/bin/
+**/obj/
+**/TestResults/
+
+.env
+.git/
+.github/
+.gitignore
+.vs/
+.vscode/
+.idea/
+.DS_Store
+
+docs/
+plans/
+README.md

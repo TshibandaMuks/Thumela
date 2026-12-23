@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Core deliberately references nothing. The delivery rules stay testable with no database,
+       no web server and no clock of their own. -->
+
+</Project>

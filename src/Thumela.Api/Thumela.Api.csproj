@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Serilog.Formatting.Compact" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Thumela.Core/Thumela.Core.csproj" />
+    <ProjectReference Include="../Thumela.Infrastructure/Thumela.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Thumela.Api/Thumela.Api.csproj" />
+    <Project Path="src/Thumela.Core/Thumela.Core.csproj" />
+    <Project Path="src/Thumela.Infrastructure/Thumela.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FakeReceiver/FakeReceiver.csproj" />
+    <Project Path="tests/Thumela.IntegrationTests/Thumela.IntegrationTests.csproj" />
+    <Project Path="tests/Thumela.UnitTests/Thumela.UnitTests.csproj" />
+  </Folder>
+</Solution>
