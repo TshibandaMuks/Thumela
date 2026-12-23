@@ -10,6 +10,9 @@
 
   <PropertyGroup>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The compiler setting above does not cover MSBuild's own warnings, such as assembly
+         version conflicts, so "warnings fail the build" needs both. -->
+    <MSBuildTreatWarningsAsErrors>true</MSBuildTreatWarningsAsErrors>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <!-- IDE0005 (unused usings) only runs during build when the documentation file is generated.

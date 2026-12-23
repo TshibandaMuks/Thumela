@@ -17,8 +17,9 @@ and [`docs/PRD.md`](docs/PRD.md) for the full requirements.
 | Phase | |
 | --- | --- |
 | 1. Repository scaffolding, Compose and CI | done |
-| 2. Accept an event | next |
-| 3–12 | planned |
+| 2. Accept an event | done |
+| 3. Deliver one event | next |
+| 4–12 | planned |
 
 ## Architecture
 
@@ -53,6 +54,23 @@ curl -i http://localhost:8080/health/ready   # 200 once PostgreSQL is up
 curl -s http://localhost:8080/openapi/v1.json | head
 curl -s http://localhost:8081/health         # the fake receiver
 ```
+
+Register a receiver and publish an event to it:
+
+```bash
+curl -X POST http://localhost:8080/v1/endpoints \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"http://fake-receiver:8080/ok","eventTypes":["order.paid"]}'
+
+curl -X POST http://localhost:8080/v1/events \
+  -H 'Content-Type: application/json' \
+  -d '{"type":"order.paid","payload":{"orderId":"A-1001","amount":4200}}'
+# => 202 {"id":"...","deliveries":1}
+
+curl http://localhost:8080/v1/events/<id>    # the event and its deliveries
+```
+
+Deliveries sit in `pending` until the worker lands in phase 3.
 
 Everything runs under a single `thumela` project, so the containers group together in Docker
 Desktop:

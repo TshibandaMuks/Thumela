@@ -32,7 +32,16 @@ dotnet_diagnostic.IDE0005.severity = warning
 # Underscored test names are the convention here: they read as sentences in test output.
 dotnet_diagnostic.CA1707.severity = none
 
+# xUnit's own naming for a shared fixture is "<Thing>Collection"; CA1711 reserves that suffix for
+# types implementing ICollection, which is a library-API rule with no bearing on a test fixture.
+dotnet_diagnostic.CA1711.severity = none
+
 # Logging-performance rules target hot production paths. The fake receiver is a test double whose
 # whole job is to log what it was sent.
 dotnet_diagnostic.CA1848.severity = none
 dotnet_diagnostic.CA1873.severity = none
+
+# EF Core writes these. Holding generated code to hand-written style rules means editing files
+# that are regenerated on the next schema change.
+[**/Migrations/*.cs]
+generated_code = true

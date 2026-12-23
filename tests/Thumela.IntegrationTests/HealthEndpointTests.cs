@@ -2,7 +2,8 @@ using System.Net;
 
 namespace Thumela.IntegrationTests;
 
-public sealed class HealthEndpointTests(PostgresFixture postgres) : IClassFixture<PostgresFixture>
+[Collection(PostgresCollection.Name)]
+public sealed class HealthEndpointTests(PostgresFixture postgres)
 {
     // Port 1 is never listening, and a one-second timeout keeps the failure fast.
     private const string UnreachableDatabase =
@@ -11,7 +12,9 @@ public sealed class HealthEndpointTests(PostgresFixture postgres) : IClassFixtur
     [Fact]
     public async Task Liveness_passes_when_the_database_is_unreachable()
     {
-        using var factory = new ThumelaApiFactory(UnreachableDatabase);
+        using var factory = new ThumelaApiFactory(
+            UnreachableDatabase,
+            ThumelaApiFactory.WithoutStartupMigration);
         using var client = factory.CreateClient();
 
         var response = await client.GetAsync("/health/live");
@@ -33,7 +36,9 @@ public sealed class HealthEndpointTests(PostgresFixture postgres) : IClassFixtur
     [Fact]
     public async Task Readiness_fails_when_the_database_is_unreachable()
     {
-        using var factory = new ThumelaApiFactory(UnreachableDatabase);
+        using var factory = new ThumelaApiFactory(
+            UnreachableDatabase,
+            ThumelaApiFactory.WithoutStartupMigration);
         using var client = factory.CreateClient();
 
         var response = await client.GetAsync("/health/ready");
