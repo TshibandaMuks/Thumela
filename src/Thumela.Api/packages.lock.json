@@ -276,6 +276,7 @@
         "dependencies": {
           "EFCore.NamingConventions": "[10.0.1, )",
           "Microsoft.EntityFrameworkCore": "[10.0.16, )",
+          "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions": "[11.0.1, )",
           "Npgsql": "[10.0.4, )",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.4, )",
           "Thumela.Core": "[1.0.0, )"
@@ -309,6 +310,12 @@
         "dependencies": {
           "Microsoft.EntityFrameworkCore": "10.0.16"
         }
+      },
+      "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions": {
+        "type": "CentralTransitive",
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "8/FN4Cz8PzxNO8CrRuaVS+W8lsJGjJxx8nI2cRXuyXH4TURy415I9p3QKhm7KLnkS7HH1OV8NvVl/8IBAWE+5A=="
       },
       "Npgsql": {
         "type": "CentralTransitive",
